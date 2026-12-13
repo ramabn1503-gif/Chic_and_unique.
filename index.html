@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chic & Unique | Boutique</title>
+<style>
+:root {
+  --cream:#f5eee5;
+  --milk:#e9dccb;
+  --coffee:#765b45;
+  --dark:#463629;
+  --gold:#b99a70;
+  --white:#fffdf9;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Georgia,serif;
+  background:var(--cream);
+  color:var(--dark);
+}
+header {
+  background:linear-gradient(135deg,#e9dccb,#cdb69c);
+  text-align:center;
+  padding:35px 15px;
+  border-bottom:2px solid var(--gold);
+}
+.logo {
+  font-size:32px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+header p {font-size:14px;letter-spacing:2px}
+nav {
+  display:flex;
+  justify-content:center;
+  gap:22px;
+  padding:15px;
+  background:var(--white);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+nav a {
+  color:var(--coffee);
+  text-decoration:none;
+  font-size:14px;
+}
+.hero {
+  text-align:center;
+  padding:65px 20px;
+  background:linear-gradient(135deg,#eee2d4,#d3bca3);
+}
+.hero h1 {font-size:32px;margin:0 0 15px}
+.hero p {font-size:16px}
+.btn {
+  display:inline-block;
+  background:var(--coffee);
+  color:white;
+  border:0;
+  padding:12px 25px;
+  text-decoration:none;
+  cursor:pointer;
+  border-radius:3px;
+  margin:8px;
+}
+section {padding:35px 16px}
+h2 {
+  text-align:center;
+  color:var(--coffee);
+  font-size:25px;
+  margin-bottom:25px;
+}
+.products {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  max-width:950px;
+  margin:auto;
+}
+.product {
+  background:var(--white);
+  padding:10px;
+  text-align:center;
+  border:1px solid #dfcbb5;
+}
+.product img {
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  background:var(--milk);
+}
+.product h3 {font-size:17px;margin:12px 0 7px}
+.price {color:var(--coffee);font-weight:bold}
+.cart {
+  background:#e9dccb;
+  max-width:650px;
+  margin:20px auto;
+  padding:20px;
+}
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  border-bottom:1px solid #cbb69f;
+  padding:9px 0;
+}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border:1px solid #cbb69f;
+  background:white;
+  font-family:Arial;
+}
+footer {
+  text-align:center;
+  background:var(--dark);
+  color:white;
+  padding:25px;
+}
+@media(max-width:400px) {
+  .product img {height:190px}
+  .logo {font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CHIC & UNIQUE</div>
+  <p>ÉLÉGANCE • BEAUTÉ • STYLE</p>
+</header>
+
+<nav>
+  <a href="#home">Accueil</a>
+  <a href="#products">Collection</a>
+  <a href="#cart">Mon panier 🛒</a>
+</nav>
+
+<div class="hero" id="home">
+  <h1>Bienvenue chez Chic & Unique</h1>
+  <p>Découvrez notre collection de robes élégantes.</p>
+  <p>Votre élégance, notre passion.</p>
+  <a class="btn" href="#products">Découvrir la collection</a>
+</div>
+
+<section id="products">
+  <h2>Notre Collection</h2>
+  <div class="products" id="product-list"></div>
+</section>
+
+<section id="cart">
+  <h2>Mon panier 🛒</h2>
+  <div class="cart">
+    <div id="cart-items">Votre panier est vide.</div>
+    <h3>Total : <span id="total">0</span> DA</h3>
+
+    <h2>Informations de livraison</h2>
+    <form id="order-form">
+      <input id="customer" placeholder="Nom et prénom" required>
+      <input id="phone" type="tel" placeholder="Numéro de téléphone" required>
+      <select id="wilaya" required>
+        <option value="">Choisir votre wilaya</option>
+      </select>
+      <textarea id="address" placeholder="Adresse complète" required></textarea>
+      <button class="btn" type="submit">Commander maintenant</button>
+    </form>
+    <p style="text-align:center">Paiement à la livraison (COD)</p>
+  </div>
+</section>
+
+<footer>
+  <h3>CHIC & UNIQUE</h3>
+  <p>Merci pour votre confiance ♡</p>
+  <p>Boutique en ligne – Algérie</p>
+</footer>
+
+<script>
+const products = [
+ {name:"فستان الأمير",price:4800,image:"images/amir.jpg"},
+ {name:"فستان ميليسا",price:4800,image:"images/melissa.jpg"},
+ {name:"فستان زمرد",price:4800,image:"images/zomorod.jpg"},
+ {name:"فستان رغد",price:6200,image:"images/raghad.jpg"},
+ {name:"فستان روسيليا",price:5800,image:"images/roselia.jpg"},
+ {name:"فستان مه...",price:0,image:"images/mahal.jpg"}
+];
+
+let cart = [];
+
+function renderProducts(){
+ const list=document.getElementById("product-list");
+ list.innerHTML="";
+ products.forEach((p,i)=>{
+  list.innerHTML+=`
+   <div class="product">
+    <img src="${p.image}" alt="${p.name}" onerror="this.style.visibility='hidden'">
+    <h3>${p.name}</h3>
+    <p class="price">${p.price.toLocaleString("fr-FR")} DA</p>
+    <button class="btn" onclick="addToCart(${i})">Ajouter au panier</button>
+   </div>`;
+ });
+}
+
+function addToCart(i){
+ cart.push(products[i]);
+ renderCart();
+ alert("Produit ajouté au panier ❤️");
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ renderCart();
+}
+
+function renderCart(){
+ const box=document.getElementById("cart-items");
+ if(cart.length===0){
+  box.innerHTML="Votre panier est vide.";
+ }else{
+  box.innerHTML=cart.map((p,i)=>`
+   <div class="cart-item">
+    <span>${p.name}</span>
+    <span>${p.price.toLocaleString("fr-FR")} DA</span>
+    <button onclick="removeItem(${i})">✕</button>
+   </div>`).join("");
+ }
+ document.getElementById("total").textContent=
+ cart.reduce((sum,p)=>sum+p.price,0).toLocaleString("fr-FR");
+}
+
+const wilayas=[
+"Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa",
+"Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa",
+"Tlemcen","Tiaret","Tizi Ouzou","Alger","Djelfa","Jijel",
+"Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma",
+"Constantine","Médéa","Mostaganem","M'Sila","Mascara","Ouargla",
+"Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès",
+"El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela",
+"Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma",
+"Aïn Témouchent","Ghardaïa","Relizane","Timimoun",
+"Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès",
+"In Salah","In Guezzam","Touggourt","Djanet",
+"El M'Ghair","El Meniaa"
+];
+
+const select=document.getElementById("wilaya");
+wilayas.forEach(w=>{
+ const option=document.createElement("option");
+ option.value=w;
+ option.textContent=w;
+ select.appendChild(option);
+});
+
+document.getElementById("order-form").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(cart.length===0){
+  alert("Votre panier est vide !");
+  return;
+ }
+ const name=document.getElementById("customer").value;
+ const phone=document.getElementById("phone").value;
+ const wilaya=document.getElementById("wilaya").value;
+ const address=document.getElementById("address").value;
+ const items=cart.map(p=>p.name+" - "+p.price+" DA").join("\n");
+ const total=cart.reduce((s,p)=>s+p.price,0);
+ const message=
+ "Bonjour Chic & Unique !\n"+
+ "Nom: "+name+"\nTéléphone: "+phone+
+ "\nWilaya: "+wilaya+"\nAdresse: "+address+
+ "\nProduits:\n"+items+"\nTotal: "+total+" DA"+
+ "\nPaiement à la livraison.";
+ const whatsapp="https://wa.me/?text="+encodeURIComponent(message);
+ window.open(whatsapp,"_blank");
+});
+
+renderProducts();
+</script>
+</body>
+</html>
