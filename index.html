@@ -1,282 +1,101 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chic & Unique | Boutique</title>
+<title>Be Queen Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root {
-  --cream:#f5eee5;
-  --milk:#e9dccb;
-  --coffee:#765b45;
-  --dark:#463629;
-  --gold:#b99a70;
-  --white:#fffdf9;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Georgia,serif;
-  background:var(--cream);
-  color:var(--dark);
-}
-header {
-  background:linear-gradient(135deg,#e9dccb,#cdb69c);
-  text-align:center;
-  padding:35px 15px;
-  border-bottom:2px solid var(--gold);
-}
-.logo {
-  font-size:32px;
-  letter-spacing:3px;
-  font-weight:bold;
-}
-header p {font-size:14px;letter-spacing:2px}
-nav {
-  display:flex;
-  justify-content:center;
-  gap:22px;
-  padding:15px;
-  background:var(--white);
-  position:sticky;
-  top:0;
-  z-index:5;
-}
-nav a {
-  color:var(--coffee);
-  text-decoration:none;
-  font-size:14px;
-}
-.hero {
-  text-align:center;
-  padding:65px 20px;
-  background:linear-gradient(135deg,#eee2d4,#d3bca3);
-}
-.hero h1 {font-size:32px;margin:0 0 15px}
-.hero p {font-size:16px}
-.btn {
-  display:inline-block;
-  background:var(--coffee);
-  color:white;
-  border:0;
-  padding:12px 25px;
-  text-decoration:none;
-  cursor:pointer;
-  border-radius:3px;
-  margin:8px;
-}
-section {padding:35px 16px}
-h2 {
-  text-align:center;
-  color:var(--coffee);
-  font-size:25px;
-  margin-bottom:25px;
-}
-.products {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-  max-width:950px;
-  margin:auto;
-}
-.product {
-  background:var(--white);
-  padding:10px;
-  text-align:center;
-  border:1px solid #dfcbb5;
-}
-.product img {
-  width:100%;
-  height:230px;
-  object-fit:cover;
-  background:var(--milk);
-}
-.product h3 {font-size:17px;margin:12px 0 7px}
-.price {color:var(--coffee);font-weight:bold}
-.cart {
-  background:#e9dccb;
-  max-width:650px;
-  margin:20px auto;
-  padding:20px;
-}
-.cart-item {
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  border-bottom:1px solid #cbb69f;
-  padding:9px 0;
-}
-input,select,textarea {
-  width:100%;
-  padding:12px;
-  margin:7px 0;
-  border:1px solid #cbb69f;
-  background:white;
-  font-family:Arial;
-}
-footer {
-  text-align:center;
-  background:var(--dark);
-  color:white;
-  padding:25px;
-}
-@media(max-width:400px) {
-  .product img {height:190px}
-  .logo {font-size:26px}
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+:root{ --milk:#F5EBDD; --cafe:#E8D5C4; --cafe2:#D8BFA6; --brown:#B08968; --brown-dark:#7F5539; }
+body{background:var(--milk);padding-bottom:80px;color:#3d2c22}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(127,85,57,.08)}
+header b{font-size:19px;color:var(--brown-dark)}
+
+/* بلاصة التصويرة - فارغة */
+.img-box{width:100%;height:250px;background:#fff;border:2px dashed var(--cafe2);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--brown);font-weight:700;padding:16px;border-radius:12px}
+.img-box.big{height:340px;background:var(--cafe)}
+.img-box.logo{width:150px;height:150px;border-radius:50%;margin:0 auto 16px}
+.img-box.slider{height:380px}
+
+.hero{position:relative}
+.hero-content{position:absolute;bottom:28px;right:16px;left:16px;z-index:2;color:#fff}
+.hero-content h1{font-size:28px;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.hero-btn{background:var(--cafe2);color:#3d2c22;padding:10px 22px;border-radius:30px;display:inline-block;margin-top:12px;font-weight:900}
+.track{background:var(--brown);color:#fff;text-align:center;padding:14px;border-radius:30px;margin:16px;font-weight:700}
+.sec-title{text-align:center;font-size:22px;font-weight:900;margin:22px 0 6px;color:var(--brown-dark)}
+.sec-title span{color:var(--brown);border-bottom:3px solid var(--cafe2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 12px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(127,85,57,.08);position:relative;padding:8px}
+.badge{background:var(--brown);color:#fff;padding:6px 14px;border-radius:10px;font-size:13px;font-weight:700;display:inline-block;margin-bottom:8px}
+.card h3{text-align:center;padding:10px 6px 2px;font-size:16px}
+.price{text-align:center;color:var(--brown-dark);font-weight:900;font-size:19px;padding-bottom:8px}
+.slider{margin:16px;border:2px solid var(--cafe2);padding:12px;background:#fff;position:relative}
+.about{background:var(--cafe);padding:28px 20px;text-align:center}
+.about .ig{background:var(--brown);color:#fff;padding:12px 26px;border-radius:30px;display:inline-block;font-weight:900;margin-bottom:18px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.links a{background:#fff;color:var(--brown-dark);padding:10px 20px;border-radius:30px}
+footer{background:var(--brown-dark);color:#fff;text-align:center;padding:18px;font-weight:700}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;z-index:30}
+.bottom a{font-size:24px;position:relative}
+.count{position:absolute;top:-8px;right:-8px;background:var(--brown);color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.btn{width:100%;background:var(--brown-dark);color:#fff;padding:13px;border:0;border-radius:10px;font-weight:900;margin-top:10px}
+input{width:100%;padding:12px;margin:6px 0;border:1px solid #E8D5C4;border-radius:10px}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">CHIC & UNIQUE</div>
-  <p>ÉLÉGANCE • BEAUTÉ • STYLE</p>
-</header>
+<header><b>الأكثر مبيعا</b><div>☰</div></header>
 
-<nav>
-  <a href="#home">Accueil</a>
-  <a href="#products">Collection</a>
-  <a href="#cart">Mon panier 🛒</a>
-</nav>
-
-<div class="hero" id="home">
-  <h1>Bienvenue chez Chic & Unique</h1>
-  <p>Découvrez notre collection de robes élégantes.</p>
-  <p>Votre élégance, notre passion.</p>
-  <a class="btn" href="#products">Découvrir la collection</a>
+<!-- 1. بلاصة صورة الغلاف -->
+<div class="hero">
+  <div class="img-box big">📷<br>حطي تصويرة الغلاف هنا</div>
+  <div class="hero-content">
+    <h1>Be Queen<br><span>COLLECTION</span></h1>
+    <a class="hero-btn" href="#products">عرض الجديد</a>
+  </div>
 </div>
 
-<section id="products">
-  <h2>Notre Collection</h2>
-  <div class="products" id="product-list"></div>
-</section>
+<div class="track">عرض طلباتك الحالية</div>
 
-<section id="cart">
-  <h2>Mon panier 🛒</h2>
-  <div class="cart">
-    <div id="cart-items">Votre panier est vide.</div>
-    <h3>Total : <span id="total">0</span> DA</h3>
+<div class="sec-title">استكشفي <span>جميع منتجات</span> Be Queen</div>
 
-    <h2>Informations de livraison</h2>
-    <form id="order-form">
-      <input id="customer" placeholder="Nom et prénom" required>
-      <input id="phone" type="tel" placeholder="Numéro de téléphone" required>
-      <select id="wilaya" required>
-        <option value="">Choisir votre wilaya</option>
-      </select>
-      <textarea id="address" placeholder="Adresse complète" required></textarea>
-      <button class="btn" type="submit">Commander maintenant</button>
-    </form>
-    <p style="text-align:center">Paiement à la livraison (COD)</p>
-  </div>
-</section>
+<div class="grid">
+  <!-- المنتج 1 -->
+  <div class="card"><span class="badge">متوفر</span><div class="img-box">📷<br>حطي تصويرة المنتج 1 هنا<br>نعومي</div><h3>نعومي || NAOMI</h3><div class="price">DZD 6,900</div></div>
+  <!-- المنتج 2 -->
+  <div class="card"><span class="badge">متوفر</span><div class="img-box">📷<br>حطي تصويرة المنتج 2 هنا<br>مهرة</div><h3>مهرة || mohra</h3><div class="price">DZD 7,900</div></div>
+  <!-- المنتج 3 -->
+  <div class="card"><span class="badge">متوفر</span><div class="img-box">📷<br>حطي تصويرة المنتج 3 هنا<br>دلال</div><h3>دلال</h3><div class="price">DZD 8,500</div></div>
+  <!-- المنتج 4 -->
+  <div class="card"><span class="badge">متوفر</span><div class="img-box">📷<br>حطي تصويرة المنتج 4 هنا<br>نغم</div><h3>نغم</h3><div class="price">DZD 8,500</div></div>
+  <!-- المنتج 5 -->
+  <div class="card"><span class="badge">متوفر</span><div class="img-box">📷<br>حطي تصويرة المنتج 5 هنا<br>أصايل</div><h3>أصايل</h3><div class="price">DZD 7,500</div></div>
+  <!-- المنتج 6 -->
+  <div class="card"><span class="badge">متوفر</span><div class="img-box">📷<br>حطي تصويرة المنتج 6 هنا<br>العنود</div><h3>العنود</h3><div class="price">DZD 7,500</div></div>
+</div>
 
-<footer>
-  <h3>CHIC & UNIQUE</h3>
-  <p>Merci pour votre confiance ♡</p>
-  <p>Boutique en ligne – Algérie</p>
-</footer>
+<div class="sec-title">منتجاتنا الأكثر طلبا</div>
 
-<script>
-const products = [
- {name:"فستان الأمير",price:4800,image:"images/amir.jpg"},
- {name:"فستان ميليسا",price:4800,image:"images/melissa.jpg"},
- {name:"فستان زمرد",price:4800,image:"images/zomorod.jpg"},
- {name:"فستان رغد",price:6200,image:"images/raghad.jpg"},
- {name:"فستان روسيليا",price:5800,image:"images/roselia.jpg"},
- {name:"فستان مه...",price:0,image:"images/mahal.jpg"}
-];
+<!-- بلاصة صورة السلايدر -->
+<div class="slider">
+  <span class="badge">تخفيض 35% - متوفر</span>
+  <div class="img-box slider">📷<br>حطي تصويرة المنتج الأكثر طلبا هنا</div>
+  <h3 style="text-align:center;margin-top:10px">كاميزورا Be Queen - أوبيرجين</h3>
+  <div class="price">DZD 7,475</div>
+</div>
 
-let cart = [];
+<div class="about">
+  <!-- بلاصة اللوغو -->
+  <div class="img-box logo">📷<br>حطي اللوغو هنا</div>
+  <br><a class="ig" href="#">حسابنا على انستقرام 📷</a>
+  <p>اختياري Be Queen لإطلالة تليق بملكة ...</p>
+  <div class="links"><a href="#">المدونة</a><a href="#">اتصل بنا</a><a href="#">من نحن</a><a href="#">سياسة المتجر</a></div>
+</div>
 
-function renderProducts(){
- const list=document.getElementById("product-list");
- list.innerHTML="";
- products.forEach((p,i)=>{
-  list.innerHTML+=`
-   <div class="product">
-    <img src="${p.image}" alt="${p.name}" onerror="this.style.visibility='hidden'">
-    <h3>${p.name}</h3>
-    <p class="price">${p.price.toLocaleString("fr-FR")} DA</p>
-    <button class="btn" onclick="addToCart(${i})">Ajouter au panier</button>
-   </div>`;
- });
-}
+<footer>Be Queen Collection<br><span style="color:#E8D5C4">Copyright reserved 2024</span></footer>
 
-function addToCart(i){
- cart.push(products[i]);
- renderCart();
- alert("Produit ajouté au panier ❤️");
-}
+<div class="bottom"><a href="#">🏠</a><a href="#">♡<span class="count">0</span></a><a href="#">🛒<span class="count">0</span></a></div>
 
-function removeItem(i){
- cart.splice(i,1);
- renderCart();
-}
-
-function renderCart(){
- const box=document.getElementById("cart-items");
- if(cart.length===0){
-  box.innerHTML="Votre panier est vide.";
- }else{
-  box.innerHTML=cart.map((p,i)=>`
-   <div class="cart-item">
-    <span>${p.name}</span>
-    <span>${p.price.toLocaleString("fr-FR")} DA</span>
-    <button onclick="removeItem(${i})">✕</button>
-   </div>`).join("");
- }
- document.getElementById("total").textContent=
- cart.reduce((sum,p)=>sum+p.price,0).toLocaleString("fr-FR");
-}
-
-const wilayas=[
-"Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa",
-"Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa",
-"Tlemcen","Tiaret","Tizi Ouzou","Alger","Djelfa","Jijel",
-"Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma",
-"Constantine","Médéa","Mostaganem","M'Sila","Mascara","Ouargla",
-"Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès",
-"El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela",
-"Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma",
-"Aïn Témouchent","Ghardaïa","Relizane","Timimoun",
-"Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès",
-"In Salah","In Guezzam","Touggourt","Djanet",
-"El M'Ghair","El Meniaa"
-];
-
-const select=document.getElementById("wilaya");
-wilayas.forEach(w=>{
- const option=document.createElement("option");
- option.value=w;
- option.textContent=w;
- select.appendChild(option);
-});
-
-document.getElementById("order-form").addEventListener("submit",function(e){
- e.preventDefault();
- if(cart.length===0){
-  alert("Votre panier est vide !");
-  return;
- }
- const name=document.getElementById("customer").value;
- const phone=document.getElementById("phone").value;
- const wilaya=document.getElementById("wilaya").value;
- const address=document.getElementById("address").value;
- const items=cart.map(p=>p.name+" - "+p.price+" DA").join("\n");
- const total=cart.reduce((s,p)=>s+p.price,0);
- const message=
- "Bonjour Chic & Unique !\n"+
- "Nom: "+name+"\nTéléphone: "+phone+
- "\nWilaya: "+wilaya+"\nAdresse: "+address+
- "\nProduits:\n"+items+"\nTotal: "+total+" DA"+
- "\nPaiement à la livraison.";
- const whatsapp="https://wa.me/?text="+encodeURIComponent(message);
- window.open(whatsapp,"_blank");
-});
-
-renderProducts();
-</script>
 </body>
-</html>
+                                                                                                                    </html>
